@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Soil Type Classification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-image: url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for readability */
+            min-height: 100vh;
+            padding-top: 60px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1, h2 {
+            color: #fff;
+        }
+
+        input[type="file"] {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .output {
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        img {
+            margin-top: 15px;
+            width: 250px;
+            border-radius: 12px;
+            border: 2px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <h1>🌱 Soil Type Classification</h1>
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required><br>
+                <button type="submit">Predict Soil Type</button>
+            </form>
+
+            {% if soil_type %}
+            <div class="output">
+                <h2>🔍 Predicted Soil Type: {{ soil_type }}</h2>
+                <p><strong>🌾 Recommendation:</strong> {{ recommendation }}</p>
+                <img src="{{ url_for('static', filename=image) }}" alt="Uploaded Soil Image">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
